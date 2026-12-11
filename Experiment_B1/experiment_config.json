@@ -1,0 +1,162 @@
+{
+  "experiment": "B1",
+  "purpose": "paper-aligned training loss and learning rates; leakage-safe A data pipeline retained",
+  "data_path": "Data/Final_dataset_ERCOT_causal.csv",
+  "data_sha256": "de33b94c153b23c04ed0c2a592af4913186637762ff3cba52124fb0d8d475538",
+  "python_version": "3.12.16",
+  "tensorflow_version": "2.22.0",
+  "gpu": "PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')",
+  "seed": 42,
+  "features": [
+    "ERCOT",
+    "tmpc",
+    "relh",
+    "sped",
+    "feel",
+    "p01m",
+    "Max-T",
+    "Min-T",
+    "M-label",
+    "W-label",
+    "H-label"
+  ],
+  "look_back": 24,
+  "forecast_horizon": 1,
+  "split_ratio": {
+    "train": 0.8,
+    "validation": 0.1,
+    "test": 0.1
+  },
+  "split_sizes": {
+    "train": 49075,
+    "validation": 6134,
+    "test": 6135
+  },
+  "split_target_dates": {
+    "train_targets": [
+      "2018-01-02 01:00:00",
+      "2023-08-08 19:00:00"
+    ],
+    "validation_targets": [
+      "2023-08-08 20:00:00",
+      "2024-04-20 09:00:00"
+    ],
+    "test_targets": [
+      "2024-04-20 10:00:00",
+      "2025-01-01 00:00:00"
+    ]
+  },
+  "scaler": {
+    "type": "MinMaxScaler",
+    "fit_rows": 49099,
+    "protocol": "fit on training target span including initial look-back history; transform all rows"
+  },
+  "causal_extrema": "trailing 24-hour time window, current timestamp included",
+  "optimizer": "Adam",
+  "loss": "mean_absolute_percentage_error",
+  "learning_rate": 0.001,
+  "batch_size": 64,
+  "maximum_epochs": 100,
+  "early_stopping": {
+    "monitor": "val_loss",
+    "patience": 10,
+    "restore_best_weights": true
+  },
+  "models": {
+    "LSTM Model": {
+      "builder": "build_lstm_model",
+      "learning_rate": 0.001,
+      "loss": "mean_absolute_percentage_error",
+      "batch_size": 64,
+      "maximum_epochs": 100
+    },
+    "CNN-LSTM Model": {
+      "builder": "build_cnn_lstm_model",
+      "learning_rate": 0.001,
+      "loss": "mean_absolute_percentage_error",
+      "batch_size": 64,
+      "maximum_epochs": 100
+    },
+    "Attention-based LSTM Model": {
+      "builder": "build_attention_lstm_model",
+      "learning_rate": 0.001,
+      "loss": "mean_absolute_percentage_error",
+      "batch_size": 64,
+      "maximum_epochs": 100
+    },
+    "Attention-based CNN-LSTM Model (Proposed Hybrid Model)": {
+      "builder": "build_attention_cnn_lstm_model",
+      "learning_rate": 0.001,
+      "loss": "mean_absolute_percentage_error",
+      "batch_size": 64,
+      "maximum_epochs": 100
+    }
+  },
+  "evaluation_metrics": [
+    "MAE",
+    "RMSE",
+    "MAPE",
+    "sMAPE",
+    "R2",
+    "PSNR"
+  ],
+  "A_artifacts_used_for_training": false,
+  "training_results": {
+    "LSTM Model": {
+      "training_time_seconds": 37.5250769739996,
+      "best_epoch": 4,
+      "epochs_run": 14,
+      "metrics": {
+        "R2": -1.903925237295772,
+        "MAE": 15026.768185385263,
+        "RMSE": 18162.557095706645,
+        "MAPE": 24.785323087899254,
+        "sMAPE": 29.516275508587054,
+        "PSNR": 13.425134809443918
+      }
+    },
+    "CNN-LSTM Model": {
+      "training_time_seconds": 68.21967159300038,
+      "best_epoch": 8,
+      "epochs_run": 18,
+      "metrics": {
+        "R2": 0.6773518365643492,
+        "MAE": 4821.839870036559,
+        "RMSE": 6054.0900392425565,
+        "MAPE": 8.581980120989098,
+        "sMAPE": 9.032100177716458,
+        "PSNR": 22.967697146557654
+      }
+    },
+    "Attention-based LSTM Model": {
+      "training_time_seconds": 156.54958573099975,
+      "best_epoch": 1,
+      "epochs_run": 11,
+      "metrics": {
+        "R2": 0.16993852613329896,
+        "MAE": 7351.841656986748,
+        "RMSE": 9710.45110043032,
+        "MAPE": 11.888972128947623,
+        "sMAPE": 12.966779636076875,
+        "PSNR": 18.863886548709385
+      }
+    },
+    "Attention-based CNN-LSTM Model (Proposed Hybrid Model)": {
+      "training_time_seconds": 152.69331962100114,
+      "best_epoch": 18,
+      "epochs_run": 28,
+      "metrics": {
+        "R2": -1.0812610032964631,
+        "MAE": 11772.44274883041,
+        "RMSE": 15376.147996545536,
+        "MAPE": 19.02146013377726,
+        "sMAPE": 21.978313356122946,
+        "PSNR": 14.871723651306691
+      }
+    }
+  },
+  "comparison_A_vs_B1": {
+    "A_results_source": "test_performance_table.csv (read only after B1 training)",
+    "delta_convention": "B1 minus A; negative is improvement for error metrics; positive is improvement for R2/PSNR"
+  }
+}

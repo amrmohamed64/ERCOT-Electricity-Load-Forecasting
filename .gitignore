@@ -1,0 +1,54 @@
+# Python environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python caches and test/type-check output
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Jupyter transient files
+.ipynb_checkpoints/
+
+# Local credentials and secrets
+.env
+.env.*
+!.env.example
+.aws/
+secrets/
+*credentials*.json
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local agent/editor state and operating-system files
+.agents/
+.codex/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs and temporary files
+*.log
+*.tmp
+*.swp
+*~
+
+# Local backup copies (kept in the working directory, excluded from publication)
+*.bak
+*.orig
+*.backup
+*.backup.*
+*.pre_*.ipynb
+*.pre_*.csv
+*.pre_*.pkl
+*.pre_*.h5

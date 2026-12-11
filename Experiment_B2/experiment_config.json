@@ -1,0 +1,165 @@
+{
+  "experiment": "B2",
+  "purpose": "B1-matched experiment with MAPE computed in original MW units",
+  "data_path": "Data/Final_dataset_ERCOT_causal.csv",
+  "data_sha256": "de33b94c153b23c04ed0c2a592af4913186637762ff3cba52124fb0d8d475538",
+  "python_version": "3.12.16",
+  "tensorflow_version": "2.22.0",
+  "gpu": "PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')",
+  "seed": 42,
+  "features": [
+    "ERCOT",
+    "tmpc",
+    "relh",
+    "sped",
+    "feel",
+    "p01m",
+    "Max-T",
+    "Min-T",
+    "M-label",
+    "W-label",
+    "H-label"
+  ],
+  "look_back": 24,
+  "split_ratio": {
+    "train": 0.8,
+    "validation": 0.1,
+    "test": 0.1
+  },
+  "split_sizes": {
+    "train": 49075,
+    "validation": 6134,
+    "test": 6135
+  },
+  "split_target_dates": {
+    "train_targets": [
+      "2018-01-02 01:00:00",
+      "2023-08-08 19:00:00"
+    ],
+    "validation_targets": [
+      "2023-08-08 20:00:00",
+      "2024-04-20 09:00:00"
+    ],
+    "test_targets": [
+      "2024-04-20 10:00:00",
+      "2025-01-01 00:00:00"
+    ]
+  },
+  "scaler": {
+    "type": "MinMaxScaler",
+    "fit_rows": 49099,
+    "protocol": "identical to B1; fit on training span including initial look-back rows"
+  },
+  "optimizer": "Adam",
+  "loss": "MAPE in MW",
+  "loss_formula": "100 * mean(abs(y_true_MW-y_pred_MW) / max(abs(y_true_MW), epsilon)); y_MW = y_normalized * ERCOT_data_range + ERCOT_data_min",
+  "loss_parameters": {
+    "data_min_mw": 27138.77525,
+    "data_range_mw": 56613.378090000006,
+    "epsilon": 1e-07
+  },
+  "learning_rate": 0.001,
+  "batch_size": 64,
+  "maximum_epochs": 100,
+  "early_stopping": {
+    "monitor": "val_loss",
+    "patience": 10,
+    "restore_best_weights": true
+  },
+  "models": {
+    "LSTM Model": {
+      "builder": "build_lstm_model",
+      "learning_rate": 0.001,
+      "loss": "MAPEInMWLoss",
+      "batch_size": 64,
+      "maximum_epochs": 100
+    },
+    "CNN-LSTM Model": {
+      "builder": "build_cnn_lstm_model",
+      "learning_rate": 0.001,
+      "loss": "MAPEInMWLoss",
+      "batch_size": 64,
+      "maximum_epochs": 100
+    },
+    "Attention-based LSTM Model": {
+      "builder": "build_attention_lstm_model",
+      "learning_rate": 0.001,
+      "loss": "MAPEInMWLoss",
+      "batch_size": 64,
+      "maximum_epochs": 100
+    },
+    "Attention-based CNN-LSTM Model (Proposed Hybrid Model)": {
+      "builder": "build_attention_cnn_lstm_model",
+      "learning_rate": 0.001,
+      "loss": "MAPEInMWLoss",
+      "batch_size": 64,
+      "maximum_epochs": 100
+    }
+  },
+  "validation_checks": {
+    "inverse_matches": true,
+    "zero_target_loss_finite": true,
+    "gradients_finite": true,
+    "keras_serialization_roundtrip": true,
+    "B1_setup_matches": true
+  },
+  "B1_weights_or_results_used_for_training": false,
+  "training_results": {
+    "LSTM Model": {
+      "training_time_seconds": 47.79560729300101,
+      "best_epoch": 8,
+      "epochs_run": 18,
+      "metrics": {
+        "R2": 0.5500202570569775,
+        "MAE": 5709.131400984023,
+        "RMSE": 7149.583763309911,
+        "MAPE": 9.294122807775453,
+        "sMAPE": 9.919918089992047,
+        "PSNR": 21.523059487601685
+      }
+    },
+    "CNN-LSTM Model": {
+      "training_time_seconds": 74.49623036500088,
+      "best_epoch": 10,
+      "epochs_run": 20,
+      "metrics": {
+        "R2": 0.9521525598262398,
+        "MAE": 1585.4732163423646,
+        "RMSE": 2331.3830305938745,
+        "MAPE": 2.56911604343048,
+        "sMAPE": 2.623902065214446,
+        "PSNR": 31.256402039463293
+      }
+    },
+    "Attention-based LSTM Model": {
+      "training_time_seconds": 587.6724467439999,
+      "best_epoch": 34,
+      "epochs_run": 44,
+      "metrics": {
+        "R2": 0.9845846990697616,
+        "MAE": 927.8022994868156,
+        "RMSE": 1323.3059969272829,
+        "MAPE": 1.5363538977158777,
+        "sMAPE": 1.5508478519640836,
+        "PSNR": 36.175469047956625
+      }
+    },
+    "Attention-based CNN-LSTM Model (Proposed Hybrid Model)": {
+      "training_time_seconds": 274.6383075500016,
+      "best_epoch": 42,
+      "epochs_run": 52,
+      "metrics": {
+        "R2": 0.9890183950549665,
+        "MAE": 770.1637688947975,
+        "RMSE": 1116.9074431793385,
+        "MAPE": 1.295305262396165,
+        "sMAPE": 1.2883580980377773,
+        "PSNR": 37.64833095795602
+      }
+    }
+  },
+  "comparison_sources": {
+    "A": "test_performance_table.csv",
+    "B1": "Experiment_B1/results.csv"
+  }
+}
