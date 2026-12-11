@@ -52,3 +52,27 @@ Thumbs.db
 *.pre_*.csv
 *.pre_*.pkl
 *.pre_*.h5
+
+# Keep the published repository focused; local originals remain on disk.
+.python-version
+.dockerignore
+Dockerfile
+app.py
+Paper/
+Correlation Analysis/
+Data cleaning/
+Data Preprocessing/
+Data/Final_dataset_ERCOT_v2.csv
+Data/Final_dataset_ERCOT_v2.pre_causal_backup.csv
+Data/Load data/
+Data/Weather data/
+Notebook/updated_EROCT*.ipynb
+Notebook/experiment_B1.ipynb
+Notebook/prediction_plot.png
+Experiment_B1/
+Experiment_B2/
+Save Model/
+actual_vs_predicted_comparison.csv
+actual_vs_predicted_ercot.png
+sample_predictions_24_rows.csv
+test_performance_table.csv
